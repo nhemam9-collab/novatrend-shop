@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NovaTrend — Accessoires innovants</title>
+  <meta name="description" content="NovaTrend — Accessoires innovants du quotidien." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-flex">
+    <div class="brand">
+      <img src="logo.png" alt="NovaTrend logo" class="logo" />
+    </div>
+    <nav>
+      <button id="cart-toggle">Panier (<span id="cart-count">0</span>)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="hero" class="hero">
+    <img src="banner.png" alt="Bannière NovaTrend" class="hero-banner" />
+    <h2>Accessoires innovants pour le quotidien</h2>
+    <p class="lead">Produits sélectionnés, qualité testée — retours 14 jours.</p>
+  </section>
+
+  <section id="products" class="grid"></section>
+
+  <section id="order-section" class="hidden">
+    <h3>Récapitulatif de la commande</h3>
+    <div id="cart-items"></div>
+    <form id="checkout-form">
+      <label>Nom complet<input name="name" required /></label>
+      <label>Email<input name="email" type="email" required /></label>
+      <label>Adresse<input name="address" required /></label>
+      <button id="pay-btn" type="submit">Passer la commande</button>
+    </form>
+    <div id="order-msg"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <small>&copy; <span id="year"></span> NovaTrend — Politique de confidentialité • CGV</small>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
