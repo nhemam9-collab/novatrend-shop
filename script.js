@@ -1,65 +1,108 @@
-// -------------------------------
-// PRODUITS DU SITE
-// -------------------------------
+// ===============================
+// PRODUITS
+// ===============================
 const products = {
-    1: { name: "Mini Projecteur 4K Portable", price: 5990 },
-    2: { name: "Bouteille Isotherme SmartLED", price: 2990 },
-    3: { name: "Lampe Lune 3D Rechargeable", price: 3490 },
-    4: { name: "Montre Connectée FitTrack", price: 3990 },
-    5: { name: "Diffuseur d’Arôme Ultrasonique", price: 2490 },
-    6: { name: "Chargeur Sans Fil 15W", price: 1990 }
+  1: { name: "Mini Projecteur 4K Portable", price: 5990 },
+  2: { name: "Bouteille Isotherme SmartLED", price: 2990 }
 };
 
-// ---------------------------------------------------
-// PANIER (sauvegarde locale)
-// ---------------------------------------------------
+// ===============================
+// PANIER (localStorage)
+// ===============================
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
 
 // Ajouter au panier
 function addToCart(id) {
-    cart.push(id);
-    localStorage.setItem("cart", JSON.stringify(cart));
-    alert("Produit ajouté au panier !");
+  cart.push({
+    id,
+    name: products[id].name,
+    price: products[id].price
+  });
+
+  saveCart();
+  updateCartCount();
+  alert("Produit ajouté au panier !");
 }
 
-// ---------------------------------------------------
-// CHECKOUT STRIPE — Compatible avec votre backend
-// ---------------------------------------------------
+// Ouvrir la page panier
+function openCart() {
+  window.location.href = "panier.html";
+}
+
+// ===============================
+// AFFICHAGE PANIER (panier.html uniquement)
+// ===============================
+function displayCart() {
+  const container = document.getElementById("cart-items");
+  const totalEl = document.getElementById("cart-total");
+
+  if (!container || !totalEl) return;
+
+  container.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    total += item.price;
+
+    container.innerHTML += `
+      <div class="cart-item">
+        <span>${item.name}</span>
+        <span>${(item.price / 100).toFixed(2)} €</span>
+        <button onclick="removeFromCart(${index})">❌</button>
+      </div>
+    `;
+  });
+
+  totalEl.textContent = (total / 100).toFixed(2) + " €";
+}
+
+// Supprimer un produit
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+  displayCart();
+  updateCartCount();
+}
+
+// Compteur panier (header)
+function updateCartCount() {
+  const countEl = document.getElementById("cart-count");
+  if (countEl) countEl.textContent = cart.length;
+}
+
+// Initialisation compteur
+updateCartCount();
+
+// ===============================
+// CHECKOUT STRIPE
+// ===============================
 async function checkout() {
-    if (cart.length === 0) {
-        alert("Votre panier est vide !");
-        return;
-    }
+  if (cart.length === 0) {
+    alert("Votre panier est vide");
+    return;
+  }
 
-    // Format attendu par votre API Node.js
-    const formattedItems = cart.map(id => ({
-        title: products[id].name,
-        desc: "",
-        price: products[id].price / 100, // conversion centimes → euros
-        qty: 1
-    }));
+  const items = cart.map(item => ({
+    title: item.name,
+    price: item.price / 100,
+    qty: 1
+  }));
 
-    try {
-        const res = await fetch("/api/create-checkout-session", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items: formattedItems })
-        });
+  const res = await fetch("/api/create-checkout-session", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items })
+  });
 
-        const data = await res.json();
+  const data = await res.json();
 
-        if (data.sessionUrl) {
-            window.location.href = data.sessionUrl;
-        } 
-        else if (data.sessionId) {
-            window.location.href = `https://checkout.stripe.com/pay/${data.sessionId}`;
-        } 
-        else {
-            alert("Erreur lors de la redirection vers Stripe.");
-        }
-
-    } catch (error) {
-        console.error(error);
-        alert("Erreur lors de la connexion au serveur.");
-    }
+  if (data.sessionUrl) {
+    window.location.href = data.sessionUrl;
+  } else {
+    alert("Erreur Stripe");
+  }
 }
