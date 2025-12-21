@@ -1,101 +1,37 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaTrend™ - Boutique officielle</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>NovaTrend™</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>NovaTrend™</h1>
-    <nav>
-        <a href="index.html">Accueil</a>
-        <a href="cgv.html">CGV</a>
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="politique-confidentialite.html">Confidentialité</a>
-        <a href="panier.html">Panier</a>
-
-    </nav>
+<header class="header">
+  <h1>NovaTrend™</h1>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="cgv.html">CGV</a>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </nav>
+<a href="panier.html" class="cart-btn" style="text-decoration: none; display: inline-block;">
+  🛒 Panier (<span id="cart-count">0</span>)
+</a>
 </header>
 
-<section class="hero">
-    <h2>Découvrez nos produits tendance & innovants</h2>
-    <p>Livraison rapide – Paiement sécurisé par Stripe</p>
-</section>
-
 <section class="products">
+  <div class="product">
+    <h3>Mini Projecteur 4K Portable</h3>
+    <p>59,90 €</p>
+    <button onclick="addToCart(1)">Ajouter au panier</button>
+  </div>
 
-    <!-- Produit 1 -->
-    <div class="product">
-        <img src="public/produit1.png" alt="Produit 1">
-        <h3>Mini Projecteur 4K Portable</h3>
-        <p class="price">59,90€</p>
-        <button onclick="addToCart(1)">Ajouter au panier</button>
-    </div>
-
-    <!-- Produit 2 -->
-    <div class="product">
-        <img src="public/produit2.png" alt="Produit 2">
-        <h3>Bouteille Isotherme SmartLED</h3>
-        <p class="price">29,90€</p>
-        <button onclick="addToCart(2)">Ajouter au panier</button>
-    </div>
-
-    <!-- Produit 3 -->
-    <div class="product">
-        <img src="public/produit3.png" alt="Produit 3">
-        <h3>Lampe Lune 3D Rechargeable</h3>
-        <p class="price">34,90€</p>
-        <button onclick="addToCart(3)">Ajouter au panier</button>
-    </div>
-
-    <!-- Produit 4 -->
-    <div class="product">
-        <img src="public/produit4.png" alt="Produit 4">
-        <h3>Montre Connectée FitTrack</h3>
-        <p class="price">39,90€</p>
-        <button onclick="addToCart(4)">Ajouter au panier</button>
-    </div>
-
-    <!-- Produit 5 -->
-    <div class="product">
-        <img src="public/produit5.png" alt="Produit 5">
-        <h3>Diffuseur d’Arôme Ultrasonique</h3>
-        <p class="price">24,90€</p>
-        <button onclick="addToCart(5)">Ajouter au panier</button>
-    </div>
-
-    <!-- Produit 6 -->
-    <div class="product">
-        <img src="public/produit6.png" alt="Produit 6">
-        <h3>Chargeur Sans Fil 15W</h3>
-        <p class="price">19,90€</p>
-        <button onclick="addToCart(6)">Ajouter au panier</button>
-    </div>
-
+  <div class="product">
+    <h3>Bouteille Isotherme SmartLED</h3>
+    <p>29,90 €</p>
+    <button onclick="addToCart(2)">Ajouter au panier</button>
+  </div>
 </section>
-
-<footer>
-    <p>© 2025 NovaTrend™ - Tous droits réservés</p>
-</footer>
-
-<button onclick="checkout()" style="
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  padding: 15px 20px;
-  font-size: 16px;
-  background: #000;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  z-index: 9999;
-">
-  🛒 Payer mon panier
-</button>
 
 <script src="script.js"></script>
 </body>

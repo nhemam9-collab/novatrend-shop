@@ -28,10 +28,6 @@ function addToCart(id) {
   alert("Produit ajouté au panier !");
 }
 
-// Ouvrir la page panier
-function openCart() {
-  window.location.href = "panier.html";
-}
 
 // ===============================
 // AFFICHAGE PANIER (panier.html uniquement)
@@ -86,9 +82,9 @@ async function checkout() {
     return;
   }
 
+  // On envoie seulement les IDs, pas les prix !
   const items = cart.map(item => ({
-    title: item.name,
-    price: item.price / 100,
+    id: item.id,
     qty: 1
   }));
 
@@ -99,10 +95,14 @@ async function checkout() {
   });
 
   const data = await res.json();
-
   if (data.sessionUrl) {
     window.location.href = data.sessionUrl;
   } else {
-    alert("Erreur Stripe");
+    alert("Erreur lors de la création de la session de paiement.");
   }
+}
+
+// Si on est sur la page panier, on l'affiche au chargement
+if (document.getElementById("cart-items")) {
+    displayCart();
 }
