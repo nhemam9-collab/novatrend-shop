@@ -16,17 +16,20 @@ function saveCart() {
 }
 
 // Ajouter au panier
+// Ajouter un produit au panier
 function addToCart(id) {
+  // Ajoute l'objet au tableau local
   cart.push({
-    id,
+    id: id,
     name: products[id].name,
     price: products[id].price
   });
 
+  // Sauvegarde dans le navigateur et met à jour le badge (0)
   saveCart();
   updateCartCount();
 
-  // Notification élégante au lieu de l'alert()
+  // Affiche le message stylisé (défini plus bas)
   showNotification("Produit ajouté au panier !");
 }
 
@@ -118,4 +121,20 @@ async function checkout() {
 // Si on est sur la page panier, on l'affiche au chargement
 if (document.getElementById("cart-items")) {
     displayCart();
+}
+
+// Fonction pour créer et afficher la bulle de notification
+function showNotification(message) {
+  // Crée l'élément div dans le code
+  const toast = document.createElement("div");
+  toast.className = "toast-notification";
+  toast.innerText = message;
+  
+  // L'ajoute à la page
+  document.body.appendChild(toast);
+
+  // Le supprime automatiquement après 3 secondes
+  setTimeout(() => {
+    toast.remove();
+  }, 3000);
 }
