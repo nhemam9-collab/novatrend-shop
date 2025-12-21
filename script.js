@@ -25,7 +25,20 @@ function addToCart(id) {
 
   saveCart();
   updateCartCount();
-  alert("Produit ajouté au panier !");
+
+  // Notification élégante au lieu de l'alert()
+  showNotification("Produit ajouté au panier !");
+}
+
+function showNotification(message) {
+  const toast = document.createElement("div");
+  toast.className = "toast-notification";
+  toast.innerText = message;
+  document.body.appendChild(toast);
+
+  setTimeout(() => {
+    toast.remove();
+  }, 3000);
 }
 
 
